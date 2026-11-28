@@ -1,0 +1,42 @@
+name: release
+
+# Push a tag matching package.json's version (e.g. `git tag v1.1.0 && git push origin v1.1.0`).
+# The job builds the package and attaches the tarball to a GitHub Release.
+# Consumers depend on the tarball URL instead of the git repo, so installing
+# them never runs `prepare` and never installs this package's dev dependencies:
+#   "ozparts-client": "https://github.com/ozparts/ozparts-client/releases/download/v1.1.0/ozparts-client-1.1.0.tgz"
+# A release is immutable: to change it, bump the version and tag again.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Tag must match package.json version
+        run: |
+          version="$(node -p 'require("./package.json").version')"
+          if [ "${GITHUB_REF_NAME}" != "v${version}" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match package.json version ${version}"
+            exit 1
+          fi
+      - run: npm ci --ignore-scripts
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      # `npm pack` runs `prepare` (the build) before packing.
+      - run: npm pack
+      - name: Create the GitHub Release with the tarball
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${GITHUB_REF_NAME}" ./ozparts-client-*.tgz --title "${GITHUB_REF_NAME}" --generate-notes --verify-tag

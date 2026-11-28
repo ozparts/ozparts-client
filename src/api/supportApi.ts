@@ -28,13 +28,8 @@ export const checkUserCountry = async (
 };
 
 const getCountry = async (): Promise<Country> => {
-  let response: Response;
-
-  try {
-    response = await fetch(`${BASE_URL}/country`);
-  } catch (error) {
-    throw new Error(error);
-  }
+  // A network error rejects with fetch's own error (keeps its type and stack).
+  const response = await fetch(`${BASE_URL}/country`);
 
   if (!response.ok) {
     throw new Error("Failed to fetch country");

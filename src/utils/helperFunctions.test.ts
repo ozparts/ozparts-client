@@ -2,8 +2,8 @@ import {
   filterAllowedCountry,
   getCountryFromNavigator,
   mapLanguageToCountry,
-} from "./helperFunctions";
-import { LANGUAGE_TO_COUNTRY, SYSTEM_COUNTRY_CODES } from "../types/index";
+} from "./helperFunctions.js";
+import { LANGUAGE_TO_COUNTRY, SYSTEM_COUNTRY_CODES } from "../types/index.js";
 
 describe("mapLanguageToCountry", () => {
   it("should return the region subtag when the language has a region", () => {

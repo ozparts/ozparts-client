@@ -1,35 +1,42 @@
 {
   "name": "ozparts-client",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Ozparts 3C Client",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ozparts/ozparts-client.git"
+  },
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
-    "build": "npx tsc -p tsconfig.json",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
     "test": "jest",
-    "prepare": "npm run build",
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage",
-    "watch": "tsc-watch --onSuccess \"node dist/index.js\""
+    "prepare": "npm run build"
   },
   "exports": {
-    ".": "./dist/index.js"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
   },
   "files": [
     "dist/**/*"
   ],
+  "sideEffects": false,
   "keywords": [],
   "author": "",
   "license": "ISC",
   "devDependencies": {
     "@eslint/js": "^9.12.0",
-    "@types/eslint__js": "^8.42.3",
     "@types/jest": "^29.5.13",
     "eslint": "^9.12.0",
     "jest": "^29.7.0",
     "ts-jest": "^29.2.5",
-    "tsc-watch": "^6.2.0",
     "typescript": "^5.6.3",
     "typescript-eslint": "^8.8.1"
   },
