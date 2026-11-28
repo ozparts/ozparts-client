@@ -1,4 +1,4 @@
-import { checkUserCountry } from "./supportApi";
+import { checkUserCountry } from "./supportApi.js";
 
 describe("checkUserCountry", () => {
   const setBrowser = (languages: string[]) => {
